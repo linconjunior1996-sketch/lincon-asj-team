@@ -1,0 +1,146 @@
+/* LINCON ASJ | TEAM — identidade: preto dominante, branco, vermelho escuro discreto */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0a0a0a;
+  color: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a { color: #f5f5f5; }
+
+/* Topo */
+.topo {
+  border-bottom: 1px solid #222;
+  padding: 18px 0;
+}
+
+.topo-interno {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.marca {
+  margin: 0;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.marca span { color: #8b1a1a; }
+
+.topo nav a {
+  margin-left: 18px;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.topo nav a:hover { text-decoration: underline; }
+
+/* Hero */
+.hero { padding: 80px 0; }
+
+.rotulo {
+  color: #b0b0b0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: 44px;
+  line-height: 1.15;
+  margin: 16px 0;
+}
+
+.subtitulo { font-size: 19px; color: #d8d8d8; }
+
+.frase {
+  border-left: 3px solid #8b1a1a;
+  padding-left: 16px;
+  font-style: italic;
+  color: #d8d8d8;
+}
+
+.botao {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: #8b1a1a;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.botao:hover { background: #a31f1f; }
+
+/* Seções */
+.secao { padding: 56px 0; }
+
+.secao-escura { background: #141414; }
+
+h2 { font-size: 30px; margin-top: 0; }
+
+/* Passos */
+.passos {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.passos li {
+  border: 1px solid #2a2a2a;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.passos strong { display: block; font-size: 18px; margin-bottom: 6px; }
+.passos span { color: #cfcfcf; }
+
+/* Princípios */
+.principios {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.principios li {
+  border: 1px solid #2a2a2a;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.principios strong { display: block; font-size: 18px; margin-bottom: 6px; }
+.principios span { color: #cfcfcf; }
+
+.observacao { color: #9a9a9a; font-size: 14px; }
+
+footer {
+  border-top: 1px solid #222;
+  padding: 24px 0;
+  color: #9a9a9a;
+  font-size: 14px;
+}
+
+/* Celular */
+@media (max-width: 640px) {
+  h1 { font-size: 32px; }
+  .hero { padding: 56px 0; }
+  .principios { grid-template-columns: 1fr; }
+  .topo nav a { margin-left: 12px; }
+}
