@@ -46,11 +46,41 @@
         linear-gradient(rgba(5,5,5,.86), rgba(5,5,5,.93)),
         url('fundo.jpg') center / cover fixed no-repeat #050505;
     }
-    section[id] h2 { cursor: pointer; user-select: none; }
-    section[id] h2::after { content: ' +'; color: #c12727; }
-    section[id].aberta h2::after { content: ' −'; }
+    .secao-escura { background: rgba(16,16,16,.55); }
+    section[id] h2 { margin-bottom: 8px; }
+    .secao-botao {
+      all: unset; cursor: pointer; display: block; width: 100%;
+      padding: 10px 0; min-height: 48px; box-sizing: border-box;
+    }
+    .secao-botao::after { content: ' +'; color: #c12727; }
+    section[id].aberta .secao-botao::after { content: ' −'; }
+    .secao-botao:focus-visible, a:focus-visible {
+      outline: 2px solid #c12727; outline-offset: 3px;
+    }
     .secao-conteudo { display: none; }
     section[id].aberta .secao-conteudo { display: block; }
+    .indice a { display: block; padding: 10px 0; min-height: 44px; }
+    .alerta-urgente {
+      border: 1px solid #c12727; border-radius: 6px;
+      padding: 20px; margin: 20px 0; background: rgba(60,8,8,.72);
+    }
+    .alerta-urgente strong { display: block; margin-bottom: 6px; }
+    .referencia a { color: #c9c9c9; }
+    .fontes { color: #c9c9c9; font-size: 15px; }
+    .fontes li { margin: 8px 0; }
+    .botao-desativado {
+      display: inline-block; margin-top: 16px; padding: 12px 24px;
+      background: #2a2a2a; color: #9a9a9a; font-weight: bold;
+      border: 1px dashed #555; border-radius: 4px; cursor: not-allowed;
+    }
+    @media (max-width: 640px) {
+      .secao { padding: 36px 0; }
+      .duvida, .aviso, .alerta-urgente { padding: 16px; }
+      .duvida h3 { font-size: 18px; }
+      .resposta { font-size: 17px; }
+      h2 { font-size: 25px; }
+      .escala th, .escala td { padding: 8px 6px; font-size: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -82,7 +112,7 @@
 
         <p><strong>Comece por aqui:</strong> se é sua primeira vez no guia, leia a seção 1. Se você está na academia com uma dúvida agora, use a busca abaixo — digite uma palavra, como "descanso", "dor" ou "comer".</p>
         <input class="busca" id="busca" type="search" placeholder="Buscar uma dúvida... ex.: descanso, dor, carga" aria-label="Buscar uma dúvida no guia">
-        <p class="sem-resultado" id="sem-resultado">Nenhuma dúvida encontrada com essa palavra. Tente outra — ou, se for sobre o seu caso, chame o Lincon no WhatsApp.</p>
+        <p class="sem-resultado" id="sem-resultado" role="status">Nenhuma dúvida encontrada com essa palavra. Tente termos como "descanso", "dor", "carga", "falta" ou "progressão" — ou, se for sobre o seu caso, <a href="#falar">vá para a seção de contato</a> e chame o Lincon no WhatsApp.</p>
         <ul class="indice">
           <li><a href="#como-usar">1. Como usar esta consultoria</a></li>
           <li><a href="#antes">2. Antes do treino — sono, comida e aquecimento</a></li>
@@ -131,7 +161,7 @@
           <h3>“Dormi mal. Devo faltar ao treino?”</h3>
           <p class="resposta"><strong>Resposta curta:</strong> uma noite ruim não significa automaticamente que você precisa faltar — mas pode ser necessário ajustar o esforço do dia.</p>
           <p>Sono ruim costuma piorar o desempenho, a disposição e a percepção de esforço. Se você está apenas cansado, treine e ajuste: reduza um pouco a carga se a técnica começar a falhar e não tente bater recorde nesse dia. Se você está doente, com febre ou mal de verdade, descanse e avise o Lincon.</p>
-          <p class="referencia">Referência: Craven et al. (2022), revisão sobre perda aguda de sono e desempenho físico. PubMed: 35708888.</p>
+          <p class="referencia">Fonte: <a href="https://pubmed.ncbi.nlm.nih.gov/35708888/" target="_blank" rel="noopener">Craven et al. (2022)</a>, revisão sistemática e meta-análise sobre perda aguda de sono e desempenho físico — o efeito variou conforme o tipo de privação e o horário do exercício, então trate como tendência geral, não como previsão do seu dia.</p>
         </div>
 
         <div class="duvida">
@@ -139,6 +169,12 @@
           <p class="resposta"><strong>Resposta curta:</strong> não existe um horário obrigatório. Depende do tamanho da refeição e da sua tolerância.</p>
           <p>Como ponto de partida prático: uma refeição maior costuma ficar melhor cerca de <strong>2 a 3 horas</strong> antes do treino. Um lanche leve pode ficar entre <strong>30 e 90 minutos</strong> antes, se você tolera bem. Treinar sem comer não estraga automaticamente o treino, mas se você sente tontura, fraqueza ou enjoo, isso é informação importante: avise o Lincon.</p>
           <p>Evite os dois extremos: treinar estufado, com a comida “voltando”, ou treinar passando mal de fome. O melhor horário é o que você consegue repetir sem desconforto. Este guia não monta dieta: quantidade e escolha dos alimentos são assunto individual, tratado no atendimento.</p>
+        </div>
+
+        <div class="duvida">
+          <h3>“Preciso tomar suplemento para treinar?”</h3>
+          <p class="resposta"><strong>Resposta curta:</strong> não. Suplemento não é requisito automático para treinar nem substitui treino, comida e descanso.</p>
+          <p>Este guia não indica suplemento, dose nem marca. Se você pensa em usar algum, a decisão é individual: converse com nutricionista ou profissional habilitado e avise o Lincon, para não misturar uma mudança nova com o acompanhamento do treino sem registro.</p>
         </div>
 
         <div class="duvida">
@@ -163,8 +199,8 @@
           <h3>“Quanto tempo devo descansar entre as séries?”</h3>
           <p class="resposta"><strong>Resposta curta:</strong> descanse o suficiente para repetir a próxima série com qualidade. O intervalo prescrito no seu treino individual tem prioridade sobre qualquer número deste guia.</p>
           <p>Como referência geral de partida: exercícios compostos e pesados (agachamento, supino, levantamento terra) costumam pedir algo em torno de <strong>2 a 3 minutos</strong>. Exercícios isolados e mais leves podem funcionar com <strong>1 a 2 minutos</strong>. Isso não é uma regra fixa: se você ainda está sem fôlego e a técnica vai desmontar, descanse mais um pouco; se já recuperou, não precisa esperar o relógio “autorizar”.</p>
-          <p>Descanso muito curto tem um custo: a carga e as repetições das séries seguintes caem, e o treino vira mais cansaço do que estímulo. Em homens treinados, descansar 3 minutos rendeu mais força e mais hipertrofia do que descansar 1 minuto. Uma análise mais recente também encontrou benefício pequeno para descansos acima de 60 segundos, sem diferença apreciável acima de 90 segundos — ou seja, “60 segundos para hipertrofia” não é uma lei.</p>
-          <p class="referencia">Referências: Schoenfeld et al. (2016), PubMed: 26605807. Singer et al. (2024), PubMed: 39205815.</p>
+          <p>Descanso muito curto tem um custo: a carga e as repetições das séries seguintes caem, e o treino vira mais cansaço do que estímulo. Num estudo com 21 homens jovens e treinados, descansar 3 minutos rendeu mais força e mais espessura muscular da coxa do que descansar 1 minuto — resultado daquele grupo e daquele programa, não regra para todo mundo. Uma revisão mais recente encontrou indício de pequena vantagem de intervalos acima de 60 segundos sobre intervalos muito curtos, mas com incerteza e resultados bem variados entre os estudos; ela não estabelece um número ideal para todos. Ou seja: os números acima são referências de contexto, e quem manda é o intervalo prescrito no seu treino.</p>
+          <p class="referencia">Fontes: <a href="https://pubmed.ncbi.nlm.nih.gov/26605807/" target="_blank" rel="noopener">Schoenfeld et al. (2016)</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/39205815/" target="_blank" rel="noopener">Singer et al. (2024)</a>, revisão sistemática com meta-análise sobre intervalos entre séries e hipertrofia.</p>
         </div>
 
         <div class="duvida">
@@ -214,10 +250,17 @@
         <h2>5. Progressão</h2>
 
         <div class="duvida">
+          <h3>“O que mais importa para evoluir: técnica avançada ou constância?”</h3>
+          <p class="resposta"><strong>Resposta curta:</strong> constância. Aparecer, treinar com a dose prescrita e repetir por meses pesa mais do que qualquer técnica avançada.</p>
+          <p>O posicionamento de 2026 do American College of Sports Medicine (ACSM), que reuniu 137 revisões sistemáticas com mais de 30 mil participantes adultos saudáveis, mostra que poucas variáveis da prescrição mudam o resultado de forma consistente — e que o efeito de cada uma depende do objetivo: volumes semanais maiores podem favorecer hipertrofia, enquanto carga, frequência e outras variáveis pesam de formas diferentes para força, potência e função. Traduzindo: não existe um número genérico que sirva de meta para você. A dose do seu treino — séries, dias, cargas — está no aplicativo e é ajustada pelo Lincon a partir do seu registro, não copiada de um estudo.</p>
+          <p class="referencia">Fonte: <a href="https://pubmed.ncbi.nlm.nih.gov/41843416/" target="_blank" rel="noopener">ACSM Position Stand (2026)</a> sobre prescrição de treinamento resistido em adultos saudáveis.</p>
+        </div>
+
+        <div class="duvida">
           <h3>“Não consegui aumentar a carga. Estou travado?”</h3>
           <p class="resposta"><strong>Resposta curta:</strong> não necessariamente. Progressão não é só carga.</p>
           <p>Fazer a mesma carga com mais repetições, com técnica melhor, com amplitude maior, com mais controle ou com menos esforço percebido também é progredir. E nem toda semana é semana de subir: sono, estresse e recuperação influenciam o desempenho.</p>
-          <p>Se você suspeita de platô — várias semanas sem nenhum sinal de avanço — não improvise mudanças por conta própria. Leve o registro e converse com o Lincon pelo WhatsApp: o ajuste pode estar no volume, na frequência, no descanso ou na recuperação, e não só na carga.</p>
+          <p>Antes de concluir que travou, confira o procedimento: (1) veja no aplicativo a faixa de repetições e o esforço prescritos para aquele exercício; (2) registre todas as séries, com carga, repetições e repetições na reserva; (3) compare sessões parecidas — mesmo exercício, técnica e descanso semelhantes; (4) se mesmo assim houver dúvida ou estagnação por várias semanas, envie esses dados ao Lincon pelo WhatsApp. Não suba a carga fora do que está prescrito por conta própria: o ajuste pode estar no volume, na frequência, no descanso ou na recuperação, e não só na carga.</p>
         </div>
 
         <div class="duvida">
@@ -231,12 +274,24 @@
           <p class="resposta"><strong>Resposta curta:</strong> não. Volte à rotina normal no próximo treino.</p>
           <p>Dobrar o treino para “compensar” só acumula fadiga e aumenta a chance de faltar de novo. Uma semana ruim não apaga meses de progresso. Constância ao longo do tempo vale mais do que qualquer treino heroico isolado.</p>
         </div>
+
+        <div class="duvida">
+          <h3>“Fiquei um tempo sem treinar. Como volto?”</h3>
+          <p class="resposta"><strong>Resposta curta:</strong> depende do tamanho da pausa e do motivo. Falta isolada é uma coisa; pausa longa, doença ou lesão é outra.</p>
+          <p>Se foi uma falta ou poucos dias, volte à rotina normal, sem dobrar treino e sem tentar recuperar carga na marra. Se a pausa foi prolongada, ou envolveu doença, lesão, sintomas ou alguma restrição médica, não volte direto para a ficha antiga: fale com o Lincon antes — e, havendo restrição de saúde, com o profissional que acompanha você. O retorno nesse caso é individualizado; não existe um protocolo único que sirva para todo mundo.</p>
+        </div>
       </div>
     </section>
 
     <section id="dor" class="secao secao-escura">
       <div class="container">
         <h2>6. Dor: o que é normal e o que não é</h2>
+
+        <div class="alerta-urgente">
+          <strong>Pare e procure atendimento urgente se, durante o esforço, aparecer:</strong>
+          <p>dor ou pressão no peito, falta de ar incomum e intensa, desmaio, tontura forte ou confusão. Interrompa a atividade na hora e busque atendimento de urgência local (192 — SAMU) ou peça ajuda de quem estiver por perto. Não espere resposta no WhatsApp: o Lincon não substitui atendimento médico, e esse tipo de sintoma não se resolve por mensagem.</p>
+          <p class="referencia">Fonte: <a href="https://www.heart.org/en/health-topics/cardiac-rehab/getting-physically-active/develop-a-physical-activity-plan-for-you/" target="_blank" rel="noopener">American Heart Association</a>, sinais de alerta durante atividade física.</p>
+        </div>
 
         <div class="duvida">
           <h3>“Estou dolorido no dia seguinte. O treino funcionou?”</h3>
@@ -308,9 +363,20 @@
         <h2>9. Falar comigo</h2>
         <p>Este guia resolve a dúvida cotidiana e geral. Todo o resto — seu treino, seu caso, sua dor, sua rotina — é atendimento individual, e atendimento é pelo WhatsApp, como sempre foi.</p>
         <p>Na dúvida entre consultar o guia ou chamar: se a pergunta começa com “no meu caso...”, chame no WhatsApp.</p>
-        <!-- PREENCHER DEPOIS: troque o # pelo link do WhatsApp -->
-        <a class="botao" href="#">Falar com o Lincon</a>
-        <p class="observacao">Link de contato a ser preenchido por Lincon.</p>
+        <!-- CONFIGURAÇÃO DO PROPRIETÁRIO: para ativar o botão, troque esta linha
+             por um link real, ex.: <a class="botao" href="https://wa.me/55DDDNUMERO">Falar com o Lincon</a>
+             e apague o parágrafo de observação abaixo. Não invente número. -->
+        <span class="botao-desativado" aria-disabled="true">Falar com o Lincon</span>
+        <p class="observacao">Botão em configuração: por enquanto, chame o Lincon pelo WhatsApp que você já usa no atendimento.</p>
+
+        <h3>Fontes consultadas neste guia</h3>
+        <ul class="fontes">
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/41843416/" target="_blank" rel="noopener">ACSM Position Stand (2026)</a> — prescrição de treinamento resistido em adultos saudáveis.</li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/39205815/" target="_blank" rel="noopener">Singer et al. (2024)</a> — intervalos entre séries e hipertrofia.</li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/26605807/" target="_blank" rel="noopener">Schoenfeld et al. (2016)</a> — descanso de 1 vs. 3 minutos em homens treinados.</li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/35708888/" target="_blank" rel="noopener">Craven et al. (2022)</a> — perda aguda de sono e desempenho físico.</li>
+          <li><a href="https://www.heart.org/en/health-topics/cardiac-rehab/getting-physically-active/develop-a-physical-activity-plan-for-you/" target="_blank" rel="noopener">American Heart Association</a> — sinais de alerta durante atividade física.</li>
+        </ul>
       </div>
     </section>
   </main>
@@ -321,12 +387,18 @@
     </div>
   </footer>
 <script>
-  // Seções fechadas: clicar no título abre/fecha o conteúdo
+  // Seções fechadas: botão no título abre/fecha (mouse, toque e teclado)
+  function definirAberta(secao, aberta) {
+    secao.classList.toggle('aberta', aberta);
+    const botao = secao.querySelector('.secao-botao');
+    if (botao) botao.setAttribute('aria-expanded', String(aberta));
+  }
   document.querySelectorAll('section[id]').forEach((secao) => {
     const titulo = secao.querySelector('h2');
     if (!titulo) return;
     const conteudo = document.createElement('div');
     conteudo.className = 'secao-conteudo';
+    conteudo.id = 'conteudo-' + secao.id;
     let proximo = titulo.nextSibling;
     while (proximo) {
       const atual = proximo;
@@ -334,14 +406,23 @@
       conteudo.appendChild(atual);
     }
     secao.querySelector('.container').appendChild(conteudo);
-    titulo.addEventListener('click', () => secao.classList.toggle('aberta'));
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'secao-botao';
+    botao.setAttribute('aria-expanded', 'false');
+    botao.setAttribute('aria-controls', conteudo.id);
+    botao.textContent = titulo.textContent;
+    titulo.textContent = '';
+    titulo.appendChild(botao);
+    botao.addEventListener('click', () =>
+      definirAberta(secao, !secao.classList.contains('aberta')));
   });
 
-  // Clicar no índice abre a seção correspondente
-  document.querySelectorAll('.indice a').forEach((link) => {
+  // Clicar no índice, no menu do topo ou em atalho interno abre a seção
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', () => {
       const alvo = document.querySelector(link.getAttribute('href'));
-      if (alvo) alvo.classList.add('aberta');
+      if (alvo && alvo.matches('section[id]')) definirAberta(alvo, true);
     });
   });
 
@@ -364,7 +445,7 @@
         visiveis++;
         if (termo !== '') {
           const secao = duvida.closest('section[id]');
-          if (secao) secao.classList.add('aberta');
+          if (secao) definirAberta(secao, true);
         }
       }
     });
