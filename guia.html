@@ -41,6 +41,16 @@
     }
     .busca:focus { outline: 2px solid #8b1a1a; border-color: transparent; }
     .sem-resultado { color: #9a9a9a; display: none; margin: 12px 0; }
+    body {
+      background:
+        linear-gradient(rgba(5,5,5,.86), rgba(5,5,5,.93)),
+        url('fundo.jpg') center / cover fixed no-repeat #050505;
+    }
+    section[id] h2 { cursor: pointer; user-select: none; }
+    section[id] h2::after { content: ' +'; color: #c12727; }
+    section[id].aberta h2::after { content: ' −'; }
+    .secao-conteudo { display: none; }
+    section[id].aberta .secao-conteudo { display: block; }
   </style>
 </head>
 <body>
@@ -311,7 +321,31 @@
     </div>
   </footer>
 <script>
-  // Busca simples: filtra as dúvidas pelo texto digitado
+  // Seções fechadas: clicar no título abre/fecha o conteúdo
+  document.querySelectorAll('section[id]').forEach((secao) => {
+    const titulo = secao.querySelector('h2');
+    if (!titulo) return;
+    const conteudo = document.createElement('div');
+    conteudo.className = 'secao-conteudo';
+    let proximo = titulo.nextSibling;
+    while (proximo) {
+      const atual = proximo;
+      proximo = proximo.nextSibling;
+      conteudo.appendChild(atual);
+    }
+    secao.querySelector('.container').appendChild(conteudo);
+    titulo.addEventListener('click', () => secao.classList.toggle('aberta'));
+  });
+
+  // Clicar no índice abre a seção correspondente
+  document.querySelectorAll('.indice a').forEach((link) => {
+    link.addEventListener('click', () => {
+      const alvo = document.querySelector(link.getAttribute('href'));
+      if (alvo) alvo.classList.add('aberta');
+    });
+  });
+
+  // Busca simples: filtra as dúvidas e abre as seções com resultado
   const campoBusca = document.getElementById('busca');
   const avisoVazio = document.getElementById('sem-resultado');
   const duvidas = document.querySelectorAll('.duvida');
@@ -326,7 +360,13 @@
     duvidas.forEach((duvida) => {
       const mostrar = termo === '' || normalizar(duvida.textContent).includes(termo);
       duvida.style.display = mostrar ? '' : 'none';
-      if (mostrar) visiveis++;
+      if (mostrar) {
+        visiveis++;
+        if (termo !== '') {
+          const secao = duvida.closest('section[id]');
+          if (secao) secao.classList.add('aberta');
+        }
+      }
     });
     avisoVazio.style.display = visiveis === 0 ? 'block' : 'none';
   });
